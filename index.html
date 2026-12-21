@@ -546,7 +546,7 @@
     </label>
     <div class="msg" id="msgPreview" aria-live="polite"></div>
     <div class="sheet-actions">
-      <button type="button" class="cta" id="copyMsg">انسخ رسالة الطلب</button>
+      <button type="button" class="cta" id="copyMsg">ابعت الطلب واتساب</button>
       <a class="cta ghost" href="https://behance.net/marvinmilad1" target="_blank" rel="noopener">شوف الشغل على بيهانس ↗</a>
     </div>
     <p class="copied" id="copiedNote"></p>
@@ -637,12 +637,16 @@
   addEventListener("keydown", function(e){
     if (e.key === "Escape" && sheetBack.classList.contains("open")) closeSheet();
   });
+  /* WhatsApp order: number injected at deploy time after Marvin confirms it */
+  var WHATSAPP_NUMBER = "201203511169";
   document.getElementById("copyMsg").addEventListener("click", function(){
     var text = buildMsg();
-    function done(){ copiedNote.textContent = "✓ اتنسخت — الصقها في أي رسالة وابعتها لمارڤن."; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
-    } else { fallbackCopy(text); done(); }
+    if (WHATSAPP_NUMBER.indexOf("__") === 0) {
+      copiedNote.textContent = "رقم الواتساب لسه ما اتركّبش.";
+      return;
+    }
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    copiedNote.textContent = "✓ اتفتح واتساب والرسالة جاهزة — دوس إرسال بس.";
   });
   function fallbackCopy(text){
     var ta = document.createElement("textarea");
