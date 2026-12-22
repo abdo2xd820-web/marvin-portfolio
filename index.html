@@ -670,8 +670,7 @@ document.getElementById("quickForm").addEventListener("submit",function(e){
   var svc=document.getElementById("qService").value;
   var brief=document.getElementById("qBrief").value.trim();
   if(!brief){document.getElementById("qBrief").focus();return;}
-  var msg="أهلًا مارڤن، عايز أطلب: "+svc+".
-المنتج / البريف: "+brief;
+  var msg="أهلًا مارڤن، عايز أطلب: "+svc+".\nالمنتج / البريف: "+brief;
   window.open("https://wa.me/201203511169?text="+encodeURIComponent(msg),"_blank","noopener");
 });
 </script>
